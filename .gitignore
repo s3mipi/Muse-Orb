@@ -1,0 +1,6 @@
+.env
+init/
+.docker/
+muse-live.log
+*.log
+claude-public-key.txt

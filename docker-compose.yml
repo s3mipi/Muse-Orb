@@ -1,0 +1,38 @@
+services:
+  guacd:
+    image: guacamole/guacd:1.6.0
+    container_name: muse-guacd
+    restart: "no"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
+  postgres:
+    image: postgres:16-alpine
+    container_name: muse-guac-db
+    restart: "no"
+    environment:
+      POSTGRES_DB: guacamole_db
+      POSTGRES_USER: guacamole_user
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    volumes:
+      - db-data:/var/lib/postgresql/data
+      - ./init:/docker-entrypoint-initdb.d:ro
+
+  guacamole:
+    image: guacamole/guacamole:1.6.0
+    container_name: muse-guacamole
+    restart: "no"
+    depends_on:
+      - guacd
+      - postgres
+    ports:
+      - "127.0.0.1:8080:8080"
+    environment:
+      GUACD_HOSTNAME: guacd
+      POSTGRESQL_HOSTNAME: postgres
+      POSTGRESQL_DATABASE: guacamole_db
+      POSTGRESQL_USERNAME: guacamole_user
+      POSTGRESQL_PASSWORD: ${POSTGRES_PASSWORD}
+
+volumes:
+  db-data:
