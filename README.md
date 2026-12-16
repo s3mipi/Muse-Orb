@@ -309,6 +309,21 @@ wakes; later runs just check and show the teddy.
    `Stop-Service sshd` and `sc stop tvnserver` (admin), `docker compose down`
    in the project folder.
 
+
+### 💻 Commands work even without desktop sharing
+
+There are two separate channels:
+
+| Channel | Needs | What it gives Muse |
+|---|---|---|
+| 💻 **Commands** (CMD / PowerShell / Kali) | Tailscale connected + `sshd` running (opening Muse Orb starts both) | Run commands, install things, check services, run scripts, fix files — you watch live in the log / Kali terminal |
+| 👀 **Desktop seeing + clicking** | Guacamole open in the browser tab shared with Muse | See the live desktop mirror and click/type in GUI apps |
+
+So even if the desktop is **not shared**, Muse can still use CMD,
+PowerShell, and Kali on the PC through SSH over Tailscale. Desktop sharing
+(Guacamole) is only needed for seeing the screen and clicking GUI apps.
+Muse still confirms before PC actions and does only what you asked.
+
 Honest limits: Muse perceives the desktop in frames when acting, so
 reactions take seconds, not Skydive's near-real-time speed. Admin/UAC
 popups may appear blank in VNC and need your click. Fast video/games will
