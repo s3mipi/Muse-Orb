@@ -352,6 +352,4 @@ be choppy.
 
 <div align="center">
 
-<img src="muse-icon.png" alt="Muse Orb icon" width="28" align="center" /> **Built with Muse**
-
 </div>
