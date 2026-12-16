@@ -2,7 +2,7 @@
 
 <img src="muse-icon.png" alt="Muse Orb teddy face" width="140" />
 
-# <img src="muse-icon.png" alt="Muse Orb icon" width="42" align="center" /> Muse Orb
+# Muse Orb
 
 ### A free, Skydive-like desktop companion for Muse on Windows
 
@@ -366,7 +366,5 @@ be choppy.
 ---
 
 <div align="center">
-
-<img src="muse-icon.png" alt="Muse Orb icon" width="28" align="center" /> **Built with Muse**
 
 </div>
