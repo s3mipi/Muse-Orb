@@ -2,7 +2,7 @@
 
 <img src="muse-icon.png" alt="Muse Orb teddy face" width="140" />
 
-# Muse Orb
+# <img src="muse-icon.png" alt="Muse Orb icon" width="42" align="center" /> Muse Orb
 
 ### A free, Skydive-like desktop companion for Muse on Windows
 
@@ -100,7 +100,7 @@ your PC and Muse.
 1. Install [Tailscale](https://tailscale.com/download) on the PC and sign in.
 2. In Muse, connect Tailscale and approve Muse's device when prompted.
 3. Confirm both devices see each other (your PC will have a name like
-   `semipi` and a `100.x.y.z` address).
+   `your-pc` and a `100.x.y.z` address).
 4. Optional: disable **Tailscale GUI client** in Windows Startup apps if you
    want full manual control — the orb start script launches it when needed.
 
@@ -366,5 +366,7 @@ be choppy.
 ---
 
 <div align="center">
+
+<img src="muse-icon.png" alt="Muse Orb icon" width="28" align="center" /> **Built with Muse**
 
 </div>

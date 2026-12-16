@@ -1,5 +1,7 @@
 $ErrorActionPreference = 'Continue'
-$log = 'C:\Users\2373r\muse-live.log'
+$log = Join-Path $env:USERPROFILE 'muse-live.log'
+$skydive = Join-Path $env:USERPROFILE 'muse-skydive'
+if (-not (Test-Path (Join-Path $skydive 'docker-compose.yml'))) { $skydive = $PSScriptRoot }
 function Log($m) { Add-Content $log "[Skydive start] $m" }
 Log 'Check started'
 
@@ -37,7 +39,7 @@ try {
   if ($r.StatusCode -eq 200) { $guacUp = $true }
 } catch {}
 if (-not $guacUp) {
-  Set-Location 'C:\Users\2373r\muse-skydive'
+  Set-Location $skydive
   docker compose up -d 2>&1 | Out-File $log -Append -Encoding utf8
   for ($i=0; $i -lt 24; $i++) {
     try {
@@ -53,6 +55,6 @@ if (-not $guacUp) {
 $orbRunning = Get-CimInstance Win32_Process -Filter "Name='powershell.exe'" |
   Where-Object { $_.CommandLine -like '*orb.ps1*' }
 if (-not $orbRunning) {
-  Start-Process powershell.exe -ArgumentList '-STA','-WindowStyle','Hidden','-ExecutionPolicy','Bypass','-File','C:\Users\2373r\muse-skydive\orb.ps1'
+  Start-Process powershell.exe -ArgumentList '-STA','-WindowStyle','Hidden','-ExecutionPolicy','Bypass','-File',(Join-Path $skydive 'orb.ps1')
   Log 'Everything running, orb shown'
 } else { Log 'Orb already showing' }

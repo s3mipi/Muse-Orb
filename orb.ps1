@@ -18,7 +18,9 @@ $window.Top = 10
 $img = New-Object System.Windows.Controls.Image
 $bitmap = New-Object System.Windows.Media.Imaging.BitmapImage
 $bitmap.BeginInit()
-$bitmap.UriSource = New-Object System.Uri('C:\Users\2373r\muse-skydive\muse-icon.png')
+$iconPath = Join-Path $PSScriptRoot 'muse-icon.png'
+if (-not (Test-Path $iconPath)) { $iconPath = Join-Path $env:USERPROFILE 'muse-skydive\muse-icon.png' }
+$bitmap.UriSource = New-Object System.Uri($iconPath)
 $bitmap.CacheOption = 'OnLoad'
 $bitmap.EndInit()
 $img.Source = $bitmap
